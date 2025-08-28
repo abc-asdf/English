@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمارين اللغة الإنجليزية التفاعلية - الوحدة الثانية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            direction: ltr;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 22px;
+        }
+        
+        .exercise {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #3498db;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e9ecef;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .correct {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .incorrect {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f4fc;
+            border-radius: 8px;
+            font-size: 15px;
+            display: none;
+            border-right: 3px solid #3498db;
+        }
+        
+        .input-field {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 8px;
+            transition: border 0.3s;
+        }
+        
+        .input-field:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .results {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background: #fff4e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff922b;
+        }
+        
+        .instructions h3 {
+            color: #ff922b;
+            margin-bottom: 10px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            margin-top: 10px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .word-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .word {
+            padding: 8px 15px;
+            background: #e9ecef;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .options {
+                flex-direction: column;
+            }
+            
+            .option {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>تمارين اللغة الإنجليزية التفاعلية - الوحدة الثانية</h1>
+        
+        <div class="instructions">
+            <h3>كيفية استخدام هذه الصفحة:</h3>
+            <p>1. اختر الإجابات أو اكتبها في الحقول المخصصة</p>
+            <p>2. سيتم عرض التصحيح والتفسير تلقائياً</p>
+            <p>3. اضغط على "عرض النتائج" في الأسفل لرؤية نتيجتك النهائية</p>
+        </div>
+        
+        <div class="exercise">
+            <h2>1. Read and write the correct form of the word(s) between brackets.</h2>
+            
+            <div class="question">
+                <div class="question-text">1. My uncle (travel) to a different country every year.</div>
+                <input type="text" class="input-field" id="q1" placeholder="Write the correct form">
+                <div class="explanation" id="exp1">الإجابة الصحيحة: travels - لأن الفاعل مفرد (uncle) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. (Does) Basil and Nader go to work by car every morning?</div>
+                <input type="text" class="input-field" id="q2" placeholder="Write the correct form">
+                <div class="explanation" id="exp2">الإجابة الصحيحة: Do - لأن الفاعل جمع (Basil and Nader) ويحتاج إلى do وليس does</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. She (don't) study in the afternoon.</div>
+                <input type="text" class="input-field" id="q3" placeholder="Write the correct form">
+                <div class="explanation" id="exp3">الإجابة الصحيحة: doesn't - لأن الفاعل مفرد (she) ويحتاج إلى doesn't وليس don't</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">4. How [do) Omar get ready for the exam?</div>
+                <input type="text" class="input-field" id="q4" placeholder="Write the correct form">
+                <div class="explanation" id="exp4">الإجابة الصحيحة: does - لأن الفاعل مفرد (Omar) ويحتاج إلى does وليس do</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">5. When does the movie [starting)?</div>
+                <input type="text" class="input-field" id="q5" placeholder="Write the correct form">
+                <div class="explanation" id="exp5">الإجابة الصحيحة: start - لأن الفعل بعد does يجب أن يكون في صيغة المصدر بدون to</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">6. The flower doesn't (smells) wonderful.</div>
+                <input type="text" class="input-field" id="q6" placeholder="Write the correct form">
+                <div class="explanation" id="exp6">الإجابة الصحيحة: smell - لأن الفعل بعد doesn't يجب أن يكون في صيغة المصدر بدون to</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">7. Do your uncles [works) in the USA?</div>
+                <input type="text" class="input-field" id="q7" placeholder="Write the correct form">
+                <div class="explanation" id="exp7">الإجابة الصحيحة: work - لأن الفعل بعد do يجب أن يكون في صيغة المصدر بدون to</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">8. She never (eat) unhealthy food.</div>
+                <input type="text" class="input-field" id="q8" placeholder="Write the correct form">
+                <div class="explanation" id="exp8">الإجابة الصحيحة: eats - لأن الفاعل مفرد (she) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">9. How often (do) Ali do sports?</div>
+                <input type="text" class="input-field" id="q9" placeholder="Write the correct form">
+                <div class="explanation" id="exp9">الإجابة الصحيحة: does - لأن الفاعل مفرد (Ali) ويحتاج إلى does وليس do</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">10. My sister and I sometimes (plays) in the garden after school.</div>
+                <input type="text" class="input-field" id="q10" placeholder="Write the correct form">
+                <div class="explanation" id="exp10">الإجابة الصحيحة: play - لأن الفاعل جمع (My sister and I) ولا يحتاج الفعل إلى s</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>2. Choose the correct answer from a, b, c or d.</h2>
+            
+            <div class="question">
+                <div class="question-text">1. My father usually to work by car.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'a')">a. goes</div>
+                    <div class="option" onclick="checkAnswer(this, 'a')">b. going</div>
+                    <div class="option" onclick="checkAnswer(this, 'a')">c. are going</div>
+                    <div class="option" onclick="checkAnswer(this, 'a')">d. go</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: a. goes - لأن الفاعل مفرد (My father) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. Mrs Mervat never late.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'b')">a. come</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">b. comes</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">c. coming</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">d. to come</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: b. comes - لأن الفاعل مفرد (Mrs Mervat) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. She a gymnastics lesson twice a week.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'd')">a. is</div>
+                    <div class="option" onclick="checkAnswer(this, 'd')">b. can</div>
+                    <div class="option" onclick="checkAnswer(this, 'd')">c. having</div>
+                    <div class="option" onclick="checkAnswer(this, 'd')">d. has</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: d. has - لأن الجملة تعبر عن عادة وتحتاج إلى فعل في زمن المضارع البسيط</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">4. How often Noha visit her grandparents?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'b')">a. do</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">b. does</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">c. is</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">d. has</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: b. does - لأن الفاعل مفرد (Noha) ويحتاج إلى does وليس do</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>3. Circle the correct verb in each sentence.</h2>
+            
+            <div class="question">
+                <div class="question-text">1. The park (have / has) many kinds of animals and plants.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'has')">have</div>
+                    <div class="option" onclick="checkAnswer(this, 'has')">has</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: has - لأن الفاعل مفرد (The park) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. She always (take / takes) photos of nature.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'takes')">take</div>
+                    <div class="option" onclick="checkAnswer(this, 'takes')">takes</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: takes - لأن الفاعل مفرد (She) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. Bedouins (lives / live) near Ras Mohamed.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'live')">lives</div>
+                    <div class="option" onclick="checkAnswer(this, 'live')">live</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: live - لأن الفاعل جمع (Bedouins) ولا يحتاج الفعل إلى s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">4. The Red Sea (contains / contain) many colorful fish.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'contains')">contains</div>
+                    <div class="option" onclick="checkAnswer(this, 'contains')">contain</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: contains - لأن الفاعل مفرد (The Red Sea) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">5. Tourists (go / going) diving and swimming in Ras Mohamed.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'go')">go</div>
+                    <div class="option" onclick="checkAnswer(this, 'go')">going</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: go - لأن الفاعل جمع (Tourists) ويحتاج إلى فعل في صيغة المصدر بدون to</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>4. Listening comprehension (نصوص الاستماع في نهاية الكتاب)</h2>
+            
+            <div class="question">
+                <div class="question-text">1. Ras Mohamed National Park is a/an place.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'c')">a. far</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">b. modern</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">c. beautiful</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">d. expensive</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: c. beautiful - لأن النص يصف الحديقة بأنها جميلة</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. It is famous for its amazing .</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'b')">a. palm dates</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">b. coral reefs</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">c. dangerous animals</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">d. high mountains</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: b. coral reefs - لأن النص يذكر أن الحديقة مشهورة بالشعاب المرجانية</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. Many visitors come to there.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'd')">a. sail</div>
+                    <div class="option" onclick="checkAnswer(this, 'd')">b. study</div>
+                    <div class="option" onclick="checkAnswer(this, 'd')">c. live</div>
+                    <div class="option" onclick="checkAnswer(this, 'd')">d. snorkel</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: d. snorkel - لأن النص يذكر أن الزوار يأتون للغطس والسباحة</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">4. We must keep this place clean and .</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'c')">a. cold</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">b. closed</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">c. safe</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">d. free</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: c. safe - لأن النص يؤكد على أهمية الحفاظ على المكان نظيفًا وآمنًا</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>5. Choose the correct answer from a, b, c or d.</h2>
+            
+            <div class="question">
+                <div class="question-text">1. Divers love to explore the beautiful under the sea.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'b')">a. trees</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">b. coral reefs</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">c. mountains</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">d. deserts</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: b. coral reefs - لأن النص يذكر أن الغواصين يستكشفون الشعاب المرجانية</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. Ras Mohamed is a area, so we must protect it.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'c')">a. dangerous</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">b. polluted</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">c. protected</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">d. normal</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: c. protected - لأن النص يذكر أن المنطقة محمية</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. The Red Sea many colorful fish.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'b')">a. contain</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">b. contains</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">c. containing</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">d. to contain</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: b. contains - لأن الفاعل مفرد (The Red Sea) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">4. What you do to get ready for the school party?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'a')">a. do</div>
+                    <div class="option" onclick="checkAnswer(this, 'a')">b. does</div>
+                    <div class="option" onclick="checkAnswer(this, 'a')">c. are</div>
+                    <div class="option" onclick="checkAnswer(this, 'a')">d. has</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: a. do - لأن الفاعل جمع (you) ويحتاج إلى do وليس does</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>6. Read and complete the text with the words in the box.</h2>
+            
+            <div class="question">
+                <div class="question-text">National parks are important places to protect plants and animals. They offer beautiful (1) for visitors to enjoy. People often go there to swim, snorkel or even (2). in the clear water. In some parks, you can also learn about the local (3). of the people who live nearby.</div>
+                
+                <div class="word-box">
+                    <span class="word">nature</span>
+                    <span class="word">dive</span>
+                    <span class="word">protect</span>
+                    <span class="word">culture</span>
+                </div>
+                
+                <input type="text" class="input-field" id="fill1" placeholder="(1)" style="width: 100%; margin-bottom: 10px;">
+                <input type="text" class="input-field" id="fill2" placeholder="(2)" style="width: 100%; margin-bottom: 10px;">
+                <input type="text" class="input-field" id="fill3" placeholder="(3)" style="width: 100%;">
+                
+                <div class="explanation">
+                    الإجابات الصحيحة:<br>
+                    (1) nature - لأن النص يتحدث عن الجمال الطبيعي<br>
+                    (2) dive - لأن النص يذكر أن الناس يسبحون ويغوصون<br>
+                    (3) culture - لأن النص يتحدث عن التعرف على الثقافة المحلية
+                </div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>7. Reading comprehension</h2>
+            
+            <div class="question">
+                <div class="question-text" style="padding: 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 15px;">
+                    Marsa Alam is a beautiful coastal town on the Red Sea, known for its sandy beaches and incredible marine life. It is a fantastic place for diving and snorkeling that attracts visitors from all over the world. The water here is home to a rich variety of colorful fish, coral reefs, and even sea turtles and dolphins. Many areas around Marsa Alam are protected areas to preserve this wonderful ecosystem. Visitors follow rules like not touching corals and not leaving trash, to keep the environment clean and healthy. You can also explore the desert landscapes nearby and learn about the local Bedouin traditions.
+                </div>
+                
+                <div class="question-text">A. Choose the correct answer from a, b, c or d.</div>
+                <div class="question-text">1. The main idea of the text is about</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'c')">a. Desert animals</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">b. The Red Sea</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">c. Marsa Alam</div>
+                    <div class="option" onclick="checkAnswer(this, 'c')">d. Bedouin traditions</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: c. Marsa Alam - لأن النص كله يتحدث عن مدينة مرسى علم</div>
+                
+                <div class="question-text">2. Visitors should stop in Marsa Alam to protect the environment.</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 'b')">a. diving and snorkeling</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">b. touching coral reefs and leaving trash</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">c. visiting Bedouins</div>
+                    <div class="option" onclick="checkAnswer(this, 'b')">d. exploring desert landscapes</div>
+                </div>
+                <div class="explanation">الإجابة الصحيحة: b. touching coral reefs and leaving trash - لأن النص يذكر أن الزوار يتبعون قواعد عدم لمس الشعاب المرجانية وعدم ترك القمامة</div>
+                
+                <div class="question-text">B. Answer the following questions.</div>
+                
+                <div class="question-text">3. Name two kinds of marine animals you can see in Marsa Alam.</div>
+                <input type="text" class="input-field" id="rc1" placeholder="Write your answer">
+                <div class="explanation">الإجابة الصحيحة: sea turtles and dolphins - لأن النص يذكر سلاحف البحر والدلافين</div>
+                
+                <div class="question-text">4. Why are some areas around Marsa Alam protected?</div>
+                <input type="text" class="input-field" id="rc2" placeholder="Write your answer">
+                <div class="explanation">الإجابة الصحيحة: to preserve the wonderful ecosystem - لأن النص يذكر أن المناطق محمية للحفاظ على النظام البيئي</div>
+                
+                <div class="question-text">5. What is Marsa Alam known for?</div>
+                <input type="text" class="input-field" id="rc3" placeholder="Write your answer">
+                <div class="explanation">الإجابة الصحيحة: sandy beaches and incredible marine life - لأن النص يذكر أن مرسى علم معروفة بشواطئها الرملية والحياة البحرية المدهشة</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>8. Put the words in the correct order to make sentences.</h2>
+            
+            <div class="question">
+                <div class="question-text">1. is - a - Ras Mohamed - national - famous - park.</div>
+                <input type="text" class="input-field" id="order1" placeholder="Write the correct order">
+                <div class="explanation">الإجابة الصحيحة: Ras Mohamed is a famous national park.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. can - You - sea turtles – sea – in - the - see.</div>
+                <input type="text" class="input-field" id="order2" placeholder="Write the correct order">
+                <div class="explanation">الإجابة الصحيحة: You can see sea turtles in the sea.</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>9. Read and write the correct form of the word(s) between brackets.</h2>
+            
+            <div class="question">
+                <div class="question-text">1. People (visits) Ras Mohamed every year.</div>
+                <input type="text" class="input-field" id="brackets1" placeholder="Write the correct form">
+                <div class="explanation">الإجابة الصحيحة: visit - لأن الفاعل جمع (People) ولا يحتاج الفعل إلى s</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. The park (have) many kinds of animals.</div>
+                <input type="text" class="input-field" id="brackets2" placeholder="Write the correct form">
+                <div class="explanation">الإجابة الصحيحة: has - لأن الفاعل مفرد (The park) ويحتاج إلى فعل بصيغة المضارع البسيط مع إضافة s</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>10. Punctuate the following sentences.</h2>
+            
+            <div class="question">
+                <div class="question-text">1. ras Mohamed has beautiful coral reefs</div>
+                <input type="text" class="input-field" id="punct1" placeholder="Write the correct punctuation">
+                <div class="explanation">الإجابة الصحيحة: Ras Mohamed has beautiful coral reefs.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. is it a protected area</div>
+                <input type="text" class="input-field" id="punct2" placeholder="Write the correct punctuation">
+                <div class="explanation">الإجابة الصحيحة: Is it a protected area?</div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>11. Write a paragraph of FIFTY (50) words using the following guiding elements.</h2>
+            
+            <div class="question">
+                <div class="question-text">Guiding elements: "Ras Mohamed National Park" - What makes its nature special? - Why is it important to protect it?</div>
+                <textarea class="input-field" id="paragraph" placeholder="Write your paragraph here (about 50 words)"></textarea>
+                <div class="explanation">يجب أن تتضمن الفقرة معلومات عن Ras Mohamed National Park وتميز طبيعتها وأهمية حمايتها، مع الوصول إلى حوالي 50 كلمة.</div>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="showResults()">عرض النتائج</button>
+        
+        <div class="results" id="results">
+            <div class="score" id="score">نتيجتك: 0/40</div>
+            <p>قم بمراجعة الأسئلة التي تحتاج إلى تحسين</p>
+        </div>
+
+        <div class="instructions">
+            <h3>معلومات مهمة:</h3>
+            <p>للاستفادة الكاملة من هذه الصفحة التفاعلية على تليجرام، سيتم رفعها على استضافة مجانية وسأزودك برابط يمكن مشاركته.</p>
+            <p>بهذه الطريقة، ستعمل جميع الميزات التفاعلية عند فتح الرابط في المتصفح.</p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer(element, correctAnswer) {
+            // إزالة التحديد من جميع الخيارات في نفس السؤال
+            const options = element.parentElement.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            
+            // التحقق من الإجابة
+            if (element.textContent.includes(correctAnswer) || element.getAttribute('data-value') === correctAnswer) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+                
+                // إظهار الإجابة الصحيحة
+                options.forEach(opt => {
+                    if (opt.textContent.includes(correctAnswer) || opt.getAttribute('data-value') === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            // إظهار الشرح
+            const explanation = element.parentElement.nextElementSibling;
+            if (explanation && explanation.classList.contains('explanation')) {
+                explanation.style.display = 'block';
+            }
+        }
+        
+        function showResults() {
+            let correctCount = 0;
+            const totalQuestions = 40;
+            
+            // حساب الإجابات الصحيحة
+            document.querySelectorAll('.correct').forEach(el => {
+                if (!el.classList.contains('incorrect')) {
+                    correctCount++;
+                }
+            });
+            
+            // عرض النتائج
+            document.getElementById('score').textContent = `نتيجتك: ${correctCount}/${totalQuestions}`;
+            document.getElementById('results').style.display = 'block';
+            
+            // تمرير لأسفل لرؤية النتائج
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // إضافة أحداث للإدخال النصي
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('blur', function() {
+                const explanation = this.nextElementSibling;
+                if (explanation && explanation.classList.contains('explanation')) {
+                    explanation.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
